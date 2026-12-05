@@ -58,9 +58,9 @@ SITE_DESCRIPTION=MinLink
 SITE_AUTHOR=MinLink
 ROBOTS=index,follow
 THEME_COLOR='#000000'
-IMAGE_URL=https://example.com/logo.png
+IMAGE_URL=https://example.com/logo.jpg
 IMAGE_ALT=MinLink logo
-IMAGE_SECURE_URL=https://example.com/logo.png
+IMAGE_SECURE_URL=https://example.com/logo.jpg
 IMAGE_WIDTH=
 IMAGE_HEIGHT=
 OG_TYPE=website
@@ -111,7 +111,7 @@ Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are 
 | `SITE_AUTHOR` | Optional author name | Empty |
 | `ROBOTS` | Robots directive | `index,follow` |
 | `THEME_COLOR` | Browser theme color | `#000000` |
-| `IMAGE_URL` | Absolute social-preview image URL | Site URL + `/logo.png` |
+| `IMAGE_URL` | Absolute social-preview image URL | Site URL + `/logo.jpg` |
 | `IMAGE_ALT` | Social-preview image description | Site name + ` logo` |
 | `IMAGE_SECURE_URL` | Optional HTTPS social-preview image URL | Empty |
 | `IMAGE_WIDTH`, `IMAGE_HEIGHT` | Optional image dimensions in pixels | Empty |
@@ -157,6 +157,6 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | `COLOR_LIGHT` | Light palette color | `#ffffff` |
 | `COLOR_DARK` | Dark palette color | `#000000` |
 
-Light mode uses the light color for the background and the dark color for text; dark mode reverses them. The browser generates an opaque Apple touch icon from the logo.
+Light mode uses the light color for the background and the dark color for text; dark mode reverses them. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Dark mode uses `COLOR_DARK`; light and browser modes use `COLOR_LIGHT` (a static image cannot follow each viewer's browser preference). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
 
 The page template is [`web/index.html`](./web/index.html). Opening it directly does not interpolate environment variables; run the container to see the rendered page.

@@ -21,7 +21,7 @@
   </script>
   <link rel="canonical" href="@@SITE_URL@@">
   <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.jpg">
   <meta property="og:type" content="@@OG_TYPE@@">
   <meta property="og:site_name" content="@@NAME@@">
   <meta property="og:title" content="@@NAME@@">
@@ -79,16 +79,6 @@
     const logo = document.getElementById('logo');
     logo.src = config.logo.src; logo.alt = config.logo.alt;
     document.querySelector('link[rel="icon"]').href = config.logo.src;
-    const source = new Image();
-    source.onload = () => {
-      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
-      const ctx = canvas.getContext('2d'); ctx.fillStyle = config.logo.background; ctx.fillRect(0, 0, 256, 256);
-      const scale = Math.min(256 / source.width, 256 / source.height);
-      const width = source.width * scale, height = source.height * scale;
-      ctx.drawImage(source, (256 - width) / 2, (256 - height) / 2, width, height);
-      try { document.querySelector('link[rel="apple-touch-icon"]').href = canvas.toDataURL('image/png'); } catch (error) { console.warn('Unable to generate opaque icon', error); }
-    };
-    source.src = config.logo.src;
     const paths = {
       instagram: 'M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.76 3.76 0 0 0 4 7.75v8.5A3.76 3.76 0 0 0 7.75 20h8.5A3.76 3.76 0 0 0 20 16.25v-8.5A3.76 3.76 0 0 0 16.25 4h-8.5ZM17.5 5.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
       email: 'M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l9 6.2 9-6.2V6H3Zm18 12V8.93l-8.43 5.81a1 1 0 0 1-1.14 0L3 8.93V18h18Z',

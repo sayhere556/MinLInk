@@ -6,7 +6,7 @@ set -eu
 : "${SITE_AUTHOR:=}"
 : "${ROBOTS:=index,follow}"
 : "${THEME_COLOR:=#000000}"
-: "${IMAGE_URL:=${SITE_URL%/}/logo.png}"
+: "${IMAGE_URL:=${SITE_URL%/}/logo.jpg}"
 : "${IMAGE_ALT:=$SITE_NAME logo}"
 : "${IMAGE_SECURE_URL:=}"
 : "${IMAGE_WIDTH:=}"
@@ -31,6 +31,7 @@ export SITE_AUTHOR IMAGE_SECURE_URL IMAGE_WIDTH IMAGE_HEIGHT OG_TYPE TWITTER_CAR
 export COPYRIGHT_URL
 mkdir -p /tmp/www
 cp /app/logo.png /tmp/www/logo.png
+node /app/preview.js
 awk '
 function escape(s, out, i, c) {
   out=""

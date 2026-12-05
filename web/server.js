@@ -52,6 +52,7 @@ for (const item of content) {
 }
 const index = fs.readFileSync('/tmp/www/index.html');
 const logo = fs.readFileSync('/tmp/www/logo.png');
+const preview = fs.readFileSync('/tmp/www/logo.jpg');
 http.createServer((request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' });
@@ -64,6 +65,7 @@ http.createServer((request, response) => {
     return response.end();
   }
   const isLogo = path === '/logo.png';
-  response.writeHead(200, { 'Content-Type': isLogo ? 'image/png' : 'text/html; charset=utf-8' });
-  response.end(request.method === 'HEAD' ? undefined : isLogo ? logo : index);
+  const isPreview = path === '/logo.jpg';
+  response.writeHead(200, { 'Content-Type': isLogo ? 'image/png' : isPreview ? 'image/jpeg' : 'text/html; charset=utf-8' });
+  response.end(request.method === 'HEAD' ? undefined : isLogo ? logo : isPreview ? preview : index);
 }).listen(8080, '0.0.0.0');
