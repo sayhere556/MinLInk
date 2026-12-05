@@ -12,7 +12,9 @@
   <meta name="app-theme" content="@@APP_THEME@@" data-light="@@COLOR_LIGHT@@" data-dark="@@COLOR_DARK@@">
   <script>
     const themeSettings = document.querySelector('meta[name="app-theme"]');
-    const theme = themeSettings.content;
+    const theme = themeSettings.content === 'random'
+      ? ['browser', 'light', 'dark'][Math.floor(Math.random() * 3)]
+      : themeSettings.content;
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     for (const name of ['light', 'dark']) {
       const color = themeSettings.dataset[name];
