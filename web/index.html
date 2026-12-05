@@ -14,6 +14,12 @@
     const themeSettings = document.querySelector('meta[name="app-theme"]');
     const theme = themeSettings.content;
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    if (theme === 'inverse-browser') {
+      const preference = window.matchMedia('(prefers-color-scheme: dark)');
+      const applyInverse = () => { document.documentElement.dataset.theme = preference.matches ? 'light' : 'dark'; };
+      applyInverse();
+      preference.addEventListener('change', applyInverse);
+    }
     for (const name of ['light', 'dark']) {
       const color = themeSettings.dataset[name];
       if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
