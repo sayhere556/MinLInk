@@ -51,6 +51,10 @@ docker run -d --name minlink --restart unless-stopped \
 
 ## 🔧 Configuration
 
+### Automatic dependency updates
+
+Dependabot checks npm packages, the Docker base image, and GitHub Actions weekly. After the Docker check succeeds, the dependency workflow merges the update and publishes a new image. To allow updates that modify workflow files, create a fine-grained personal access token with access to this repository and **Contents**, **Pull requests**, and **Workflows** read/write permissions. Add it as the repository Actions secret `DEPENDENCY_UPDATE_TOKEN`. The token owner must be allowed to merge into `main`; branch protection can impose additional requirements. Without the secret, the default Actions token can merge ordinary updates but GitHub rejects updates to workflow files.
+
 Every supported option is shown below. The examples are placeholders; replace them with your own values. The tables later in this section describe application defaults, which can differ from the explicit values in the supplied file.
 
 ```dotenv

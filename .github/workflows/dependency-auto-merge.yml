@@ -20,7 +20,8 @@ jobs:
     steps:
       - name: Merge the tested Dependabot pull request and publish
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DEPENDENCY_UPDATE_TOKEN || github.token }}
+          HAS_UPDATE_TOKEN: ${{ secrets.DEPENDENCY_UPDATE_TOKEN != '' }}
           REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         shell: bash
@@ -33,5 +34,7 @@ jobs:
             exit 0
           fi
           gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
-          # GITHUB_TOKEN merges do not trigger push workflows, so publish explicitly.
-          gh workflow run docker-publish.yml --repo "$REPO" --ref main
+          # A PAT merge triggers the normal push workflow; GITHUB_TOKEN does not.
+          if [[ "$HAS_UPDATE_TOKEN" != 'true' ]]; then
+            gh workflow run docker-publish.yml --repo "$REPO" --ref main
+          fi
