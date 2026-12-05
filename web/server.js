@@ -52,14 +52,17 @@ for (const item of content) {
 }
 const index = fs.readFileSync('/tmp/www/index.html', 'utf8');
 let currentIndex = index;
-if (process.env.APP_THEME === 'random') {
+if (['random', 'fully-random'].includes(process.env.APP_THEME)) {
   let choice = -1;
+  const themes = process.env.APP_THEME === 'fully-random'
+    ? ['light', 'dark', 'custom-light', 'custom-dark', 'browser', 'inverse-browser']
+    : ['light', 'dark', 'custom-light', 'custom-dark'];
   function rotateTheme() {
-    const next = Math.floor(Math.random() * (choice < 0 ? 4 : 3));
+    const next = Math.floor(Math.random() * (choice < 0 ? themes.length : themes.length - 1));
     choice = choice < 0 || next < choice ? next : next + 1;
-    const theme = ['light', 'dark', 'custom-light', 'custom-dark'][choice];
+    const theme = themes[choice];
     currentIndex = index.replace(/<meta name="app-theme"[^>]*>/, tag => {
-      tag = tag.replace('content="random"', `content="${theme}"`);
+      tag = tag.replace(/content="(?:fully-)?random"/, `content="${theme}"`);
       return tag;
     });
     setTimeout(rotateTheme, 30000 + Math.random() * 60000);
@@ -82,7 +85,7 @@ http.createServer((request, response) => {
   const isLogo = path === '/logo.png';
   const isPreview = path === '/logo.jpg';
   const headers = { 'Content-Type': isLogo ? 'image/png' : isPreview ? 'image/jpeg' : 'text/html; charset=utf-8' };
-  if (!isLogo && !isPreview && process.env.APP_THEME === 'random') headers['Cache-Control'] = 'no-store';
+  if (!isLogo && !isPreview && ['random', 'fully-random'].includes(process.env.APP_THEME)) headers['Cache-Control'] = 'no-store';
   response.writeHead(200, headers);
   response.end(request.method === 'HEAD' ? undefined : isLogo ? logo : isPreview ? preview : currentIndex);
 }).listen(8080, '0.0.0.0');
