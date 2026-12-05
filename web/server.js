@@ -50,7 +50,23 @@ for (const item of content) {
     console.error('Skipping invalid content URL for', item.text);
   }
 }
-const index = fs.readFileSync('/tmp/www/index.html');
+const index = fs.readFileSync('/tmp/www/index.html', 'utf8');
+let currentIndex = index;
+if (process.env.APP_THEME === 'random') {
+  let choice = -1;
+  function rotateTheme() {
+    const next = Math.floor(Math.random() * (choice < 0 ? 4 : 3));
+    choice = choice < 0 || next < choice ? next : next + 1;
+    const theme = ['light', 'dark', 'light', 'dark'][choice];
+    currentIndex = index.replace(/<meta name="app-theme"[^>]*>/, tag => {
+      tag = tag.replace('content="random"', `content="${theme}"`);
+      if (choice < 2) tag = tag.replace(/data-light="[^"]*"/, 'data-light="#ffffff"').replace(/data-dark="[^"]*"/, 'data-dark="#000000"');
+      return tag;
+    });
+    setTimeout(rotateTheme, 30000 + Math.random() * 60000);
+  }
+  rotateTheme();
+}
 const logo = fs.readFileSync('/tmp/www/logo.png');
 const preview = fs.readFileSync('/tmp/www/logo.jpg');
 http.createServer((request, response) => {
@@ -66,6 +82,8 @@ http.createServer((request, response) => {
   }
   const isLogo = path === '/logo.png';
   const isPreview = path === '/logo.jpg';
-  response.writeHead(200, { 'Content-Type': isLogo ? 'image/png' : isPreview ? 'image/jpeg' : 'text/html; charset=utf-8' });
-  response.end(request.method === 'HEAD' ? undefined : isLogo ? logo : isPreview ? preview : index);
+  const headers = { 'Content-Type': isLogo ? 'image/png' : isPreview ? 'image/jpeg' : 'text/html; charset=utf-8' };
+  if (!isLogo && !isPreview && process.env.APP_THEME === 'random') headers['Cache-Control'] = 'no-store';
+  response.writeHead(200, headers);
+  response.end(request.method === 'HEAD' ? undefined : isLogo ? logo : isPreview ? preview : currentIndex);
 }).listen(8080, '0.0.0.0');
