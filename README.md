@@ -1,40 +1,110 @@
-# MinLink
+# 🔗 MinLink
 
-## Configuration
+MinLink is a lightweight, self-hosted link page. Configure your links, appearance, and social-preview metadata with environment variables and run it in a container.
 
-Edit the supplied `.env` file next to `docker-compose.yml`, then recreate the container to apply changes. The values are explicit: update the description, image URL, image alt text, and copyright alongside the site name or URL when appropriate. The page template remains `web/index.html`; startup renders its metadata into HTML so social crawlers can read it.
+## 👇 What is MinLink?
 
-- `SITE_NAME`: site name and page title.
-- `SITE_URL`: public absolute URL, including `https://`.
-- `SITE_DESCRIPTION`: description (defaults to the site name).
-- `SITE_AUTHOR`: optional author name.
-- `ROBOTS`: robots directive (default `index,follow`).
-- `THEME_COLOR`: browser theme color (default `#000000`).
-- `IMAGE_URL`: absolute social-preview image URL (defaults to `SITE_URL` + `/logo.png`).
-- `IMAGE_ALT`: social-preview image description (defaults to the site name plus `logo`).
-- `IMAGE_SECURE_URL`: optional HTTPS URL for the social-preview image.
-- `IMAGE_WIDTH` and `IMAGE_HEIGHT`: optional social-preview image dimensions in pixels.
-- `OG_TYPE`: Open Graph type (default `website`).
-- `TWITTER_CARD`: Twitter card type (default `summary`; use `summary_large_image` for a large image).
-- `TWITTER_SITE` and `TWITTER_CREATOR`: optional account handles, including `@`.
-- `FOOTER_MODE`: `socials` (default) or `copyright`.
-- `COPYRIGHT`: footer text in copyright mode (defaults to © and the site name).
-- `FOOTER_LINKS`: JSON array in socials mode. Each item has `text` and `href`; optional `label` and `icon`. Built-in icons are `instagram`, `email`, and `soundcloud`; other services display their text, so any social platform can be linked.
-- `CONTENT`: JSON array of links with `text` and absolute HTTP(S) `href` strings; optional `label` supplies an accessible name. Each title becomes a lowercase URL path, with non-alphanumeric runs replaced by hyphens: `About Us` maps `/about-us` to its external URL. Titles must yield unique, non-empty paths. Defaults to six example links; set it to `[]` for no links. Unknown paths serve the index page.
-- `LOGO_MODE`: `reactive` (default) for a white transparent logo that turns black in light mode, or `color` to leave a colored logo unchanged.
+MinLink serves a simple page of links and optional social icons or copyright text. Link titles also create short paths on your own domain: for example, `/about-us` redirects to the destination configured for `About Us`.
 
-- `APP_THEME`: `browser` (default), `light`, or `dark`. Browser mode follows the user's system preference.
-- `COLOR_LIGHT` and `COLOR_DARK`: CSS colors for the light and dark palette (default white and black). Light mode uses the light color for the background and dark color for text; dark mode reverses them. These work with any theme mode.
+## ⭐ Features
 
-Example `.env`:
+- A minimal, responsive link page with a customizable logo
+- Browser, light, and dark themes with configurable colors
+- Short redirect paths generated from link titles
+- Social links or a copyright footer
+- Configurable Open Graph and Twitter metadata rendered at startup for social crawlers
+- Docker Compose configuration with a read-only filesystem and dropped capabilities
 
-```dotenv
-SITE_NAME=Example
-SITE_URL=https://example.com/
-SITE_DESCRIPTION=Example links
-FOOTER_MODE=socials
-FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon":"instagram"},{"text":"YouTube","href":"https://youtube.com/@example"}]'
-CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Contact","href":"https://example.com/contact"}]'
+## 🚀 Getting Started
+
+### Using Docker Compose
+
+1. Clone this repository and enter its directory.
+2. Edit [`.env`](./.env) to set your site details and links.
+3. Replace [`web/logo.png`](./web/logo.png) with your own transparent PNG, or change the logo mount in [`docker-compose.yml`](./docker-compose.yml).
+4. Build and start the container:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+Visit <http://localhost:8080>. Recreate the container after changing the environment file or logo:
+
+```bash
+docker compose up -d --force-recreate
 ```
 
-For a copyright footer, set `FOOTER_MODE=copyright` and `COPYRIGHT=© 2026 Example`. The only bind mount is the read-only logo: replace `web/logo.png` with a transparent PNG, or change the source path in Compose. Recreate the container after changing the logo. The page generates an opaque Apple touch icon in the browser. Directly opening the HTML template does not interpolate environment variables; run the container to see the rendered page.
+### Using Docker
+
+Build the image from the repository root and start it with the environment file:
+
+```bash
+docker build -t minlink .
+docker run -d --name minlink --restart unless-stopped \
+  -p 8080:8080 --env-file .env \
+  --mount type=bind,source="$(pwd)/web/logo.png",target=/app/logo.png,readonly \
+  minlink
+```
+
+## 🔧 Configuration
+
+Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are explicit: update the description, image URL, image alt text, and copyright alongside your site name or URL. Recreate the container to apply changes.
+
+### Site and metadata
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `SITE_NAME` | Site name and page title | `MinLink` |
+| `SITE_URL` | Public absolute URL, including `https://` | `https://example.com/` |
+| `SITE_DESCRIPTION` | Page and social-preview description | Site name |
+| `SITE_AUTHOR` | Optional author name | Empty |
+| `ROBOTS` | Robots directive | `index,follow` |
+| `THEME_COLOR` | Browser theme color | `#000000` |
+| `IMAGE_URL` | Absolute social-preview image URL | Site URL + `/logo.png` |
+| `IMAGE_ALT` | Social-preview image description | Site name + ` logo` |
+| `IMAGE_SECURE_URL` | Optional HTTPS social-preview image URL | Empty |
+| `IMAGE_WIDTH`, `IMAGE_HEIGHT` | Optional image dimensions in pixels | Empty |
+| `OG_TYPE` | Open Graph type | `website` |
+| `TWITTER_CARD` | Twitter card type; use `summary_large_image` for a large image | `summary` |
+| `TWITTER_SITE`, `TWITTER_CREATOR` | Optional account handles, including `@` | Empty |
+
+### Links
+
+Set `CONTENT` to a JSON array of links. Each entry needs `text` and an absolute HTTP(S) `href`; an optional `label` provides an accessible name. Titles must produce unique, non-empty paths. Non-alphanumeric runs become hyphens, so `About Us` maps `/about-us` to its destination. Unknown paths serve the index page.
+
+```dotenv
+CONTENT='[{"text":"About Us","href":"https://example.com/about"},{"text":"Contact","href":"https://example.com/contact","label":"Contact us"}]'
+```
+
+The application defaults to six example links when `CONTENT` is unset or empty. Use `CONTENT='[]'` for no links.
+
+### Footer
+
+Set `FOOTER_MODE` to `socials` (default) or `copyright`. In socials mode, `FOOTER_LINKS` is a JSON array containing `text` and `href`, with optional `label` and `icon` fields. Built-in icons are `instagram`, `email`, and `soundcloud`; other services display their text.
+
+```dotenv
+FOOTER_MODE=socials
+FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon":"instagram"},{"text":"Email","href":"mailto:hello@example.com","icon":"email"},{"text":"YouTube","href":"https://youtube.com/@example"}]'
+```
+
+For a copyright footer:
+
+```dotenv
+FOOTER_MODE=copyright
+COPYRIGHT=© 2026 Example
+```
+
+When unset, `COPYRIGHT` defaults to © followed by the site name.
+
+### Appearance
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `LOGO_MODE` | `reactive` turns a white transparent logo black in light mode; `color` leaves it unchanged | `reactive` |
+| `APP_THEME` | `browser` follows system preference; alternatively `light` or `dark` | `browser` |
+| `COLOR_LIGHT` | Light palette color | `#ffffff` |
+| `COLOR_DARK` | Dark palette color | `#000000` |
+
+Light mode uses the light color for the background and the dark color for text; dark mode reverses them. The browser generates an opaque Apple touch icon from the logo.
+
+The page template is [`web/index.html`](./web/index.html). Opening it directly does not interpolate environment variables; run the container to see the rendered page.
