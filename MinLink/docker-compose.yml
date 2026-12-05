@@ -1,0 +1,17 @@
+services:
+  links:
+    build:
+      context: ./links
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./links/logo.png:/app/logo.png:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

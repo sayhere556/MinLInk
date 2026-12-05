@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@@NAME@@</title>
+  <meta name="description" content="@@DESCRIPTION@@">
+  <meta name="robots" content="@@ROBOTS@@">
+  <meta name="theme-color" content="@@THEME_COLOR@@">
+  <meta name="color-scheme" content="light dark">
+  <meta name="app-theme" content="@@APP_THEME@@" data-light="@@COLOR_LIGHT@@" data-dark="@@COLOR_DARK@@">
+  <script>
+    const themeSettings = document.querySelector('meta[name="app-theme"]');
+    const theme = themeSettings.content;
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    for (const name of ['light', 'dark']) {
+      const color = themeSettings.dataset[name];
+      if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
+    }
+  </script>
+  <link rel="canonical" href="@@SITE_URL@@">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="@@NAME@@">
+  <meta property="og:title" content="@@NAME@@">
+  <meta property="og:description" content="@@DESCRIPTION@@">
+  <meta property="og:url" content="@@SITE_URL@@">
+  <meta property="og:image" content="@@IMAGE_URL@@">
+  <meta property="og:image:alt" content="@@IMAGE_ALT@@">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="@@NAME@@">
+  <meta name="twitter:description" content="@@DESCRIPTION@@">
+  <meta name="twitter:image" content="@@IMAGE_URL@@">
+  <meta name="twitter:image:alt" content="@@IMAGE_ALT@@">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    :root { color-scheme: light; --color-light: #fff; --color-dark: #000; --bg: var(--color-light); --fg: var(--color-dark); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: var(--color-dark); --fg: var(--color-light); } }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: var(--color-dark); --fg: var(--color-light); }
+    :root[data-theme="light"] { color-scheme: light; --bg: var(--color-light); --fg: var(--color-dark); }
+    body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--fg); font: 500 20px Figtree, sans-serif; }
+    main { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 30px; text-align: center; }
+    #logo { display: block; width: clamp(100px, 18vw, 150px); height: auto; margin-bottom: 30px; }
+    :root[data-theme="light"] #logo[data-mode="reactive"] { filter: brightness(0); }
+    @media (prefers-color-scheme: light) { :root:not([data-theme]) #logo[data-mode="reactive"] { filter: brightness(0); } }
+    #body { display: flex; flex-direction: column; align-items: center; gap: 12.5px; }
+    a { color: inherit; text-decoration: none; transition: opacity 120ms ease; }
+    a:hover { opacity: .65; }
+    #body a { font-size: clamp(20px, 2.75vw, 27.5px); line-height: 1.25; }
+    #footer { display: flex; align-items: center; justify-content: center; gap: 17.5px; margin-top: 25px; flex-wrap: wrap; }
+    #footer a { display: grid; place-items: center; min-width: 42.5px; min-height: 42.5px; font-size: 15px; }
+    #footer svg { width: 27.5px; height: 27.5px; fill: currentColor; }
+  </style>
+</head>
+<body>
+  <main>
+    <img id="logo" src="/logo.png" alt="@@NAME@@" data-mode="@@LOGO_MODE@@" draggable="false">
+    <section id="body" aria-label="Links" data-content="@@CONTENT@@"></section>
+    <footer><nav id="footer" aria-label="Footer" data-mode="@@FOOTER_MODE@@" data-links="@@FOOTER_LINKS@@" data-copyright="@@COPYRIGHT@@"></nav></footer>
+  </main>
+  <script>
+    // Use a same-origin transparent image for the logo.
+    const config = {
+      logo: { src: '/logo.png', alt: document.getElementById('logo').alt, background: '#000000' },
+      body: { label: 'Links', links: [] },
+      footer: { label: 'Social links', links: [] }
+    };
+    const logo = document.getElementById('logo');
+    logo.src = config.logo.src; logo.alt = config.logo.alt;
+    document.querySelector('link[rel="icon"]').href = config.logo.src;
+    const source = new Image();
+    source.onload = () => {
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
+      const ctx = canvas.getContext('2d'); ctx.fillStyle = config.logo.background; ctx.fillRect(0, 0, 256, 256);
+      const scale = Math.min(256 / source.width, 256 / source.height);
+      const width = source.width * scale, height = source.height * scale;
+      ctx.drawImage(source, (256 - width) / 2, (256 - height) / 2, width, height);
+      try { document.querySelector('link[rel="apple-touch-icon"]').href = canvas.toDataURL('image/png'); } catch (error) { console.warn('Unable to generate opaque icon', error); }
+    };
+    source.src = config.logo.src;
+    const paths = {
+      instagram: 'M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.76 3.76 0 0 0 4 7.75v8.5A3.76 3.76 0 0 0 7.75 20h8.5A3.76 3.76 0 0 0 20 16.25v-8.5A3.76 3.76 0 0 0 16.25 4h-8.5ZM17.5 5.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+      email: 'M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l9 6.2 9-6.2V6H3Zm18 12V8.93l-8.43 5.81a1 1 0 0 1-1.14 0L3 8.93V18h18Z',
+      soundcloud: 'M1 13h1v4H1zm2-2h1v6H3zm2-1h1v7H5zm2-1h1v8H7zm2 0h1v8H9zm2 1h1v7h-1zm2-3a6 6 0 0 1 8 4 3 3 0 1 1 0 6h-8z'
+    };
+    function renderLinks(id, section) {
+      const container = document.getElementById(id); container.setAttribute('aria-label', section.label);
+      for (const item of section.links) {
+        const a = document.createElement('a'); a.href = item.href; a.title = item.text;
+        a.setAttribute('aria-label', item.label || item.text);
+        if (/^https?:/i.test(item.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        if (paths[item.icon]) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', paths[item.icon]); svg.appendChild(path); a.appendChild(svg);
+        } else a.textContent = item.text;
+        container.appendChild(a);
+      }
+    }
+    try {
+      const content = JSON.parse(document.getElementById('body').dataset.content);
+      if (!Array.isArray(content)) throw new Error('CONTENT must be an array');
+      config.body.links = content.flatMap(item => {
+        if (!item || typeof item.text !== 'string' || typeof item.href !== 'string') return [];
+        const slug = item.text.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        try {
+          const url = new URL(item.href);
+          if (!slug || !['http:', 'https:'].includes(url.protocol)) return [];
+          return [{ ...item, href: '/' + slug }];
+        } catch (_) { return []; }
+      });
+      renderLinks('body', config.body);
+    } catch (error) { console.error('Invalid CONTENT:', error); }
+    const footer = document.getElementById('footer');
+    if (footer.dataset.mode === 'copyright') {
+      footer.textContent = footer.dataset.copyright;
+      footer.setAttribute('aria-label', 'Copyright');
+    } else {
+      try {
+        config.footer.links = JSON.parse(footer.dataset.links);
+        if (!Array.isArray(config.footer.links)) throw new Error('FOOTER_LINKS must be an array');
+        renderLinks('footer', config.footer);
+      } catch (error) { console.error('Invalid FOOTER_LINKS:', error); }
+    }
+  </script>
+</body>
+</html>
