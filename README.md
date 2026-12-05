@@ -92,9 +92,10 @@ For a copyright footer:
 ```dotenv
 FOOTER_MODE=copyright
 COPYRIGHT=© 2026 Example
+COPYRIGHT_URL=https://example.com/
 ```
 
-When unset, `COPYRIGHT` defaults to © followed by the site name.
+When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL` is optional; set it to an absolute HTTP(S) URL to make the copyright text a link.
 
 ### Appearance
 

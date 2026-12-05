@@ -18,6 +18,7 @@ set -eu
 : "${FOOTER_MODE:=socials}"
 : "${FOOTER_LINKS:=[]}"
 : "${COPYRIGHT:=© $SITE_NAME}"
+: "${COPYRIGHT_URL:=}"
 : "${LOGO_MODE:=reactive}"
 : "${APP_THEME:=browser}"
 : "${COLOR_LIGHT:=#ffffff}"
@@ -27,6 +28,7 @@ if [ -z "${CONTENT:-}" ]; then
 fi
 export SITE_NAME SITE_URL SITE_DESCRIPTION ROBOTS THEME_COLOR IMAGE_URL IMAGE_ALT FOOTER_MODE FOOTER_LINKS COPYRIGHT CONTENT LOGO_MODE APP_THEME COLOR_LIGHT COLOR_DARK
 export SITE_AUTHOR IMAGE_SECURE_URL IMAGE_WIDTH IMAGE_HEIGHT OG_TYPE TWITTER_CARD TWITTER_SITE TWITTER_CREATOR
+export COPYRIGHT_URL
 mkdir -p /tmp/www
 cp /app/logo.png /tmp/www/logo.png
 awk '
@@ -79,6 +81,7 @@ function replace(s, token, value, p, result) {
   line=replace(line,"@@FOOTER_MODE@@",escape(ENVIRON["FOOTER_MODE"]))
   line=replace(line,"@@FOOTER_LINKS@@",escape(ENVIRON["FOOTER_LINKS"]))
   line=replace(line,"@@COPYRIGHT@@",escape(ENVIRON["COPYRIGHT"]))
+  line=replace(line,"@@COPYRIGHT_URL@@",escape(ENVIRON["COPYRIGHT_URL"]))
   line=replace(line,"@@CONTENT@@",escape(ENVIRON["CONTENT"]))
   line=replace(line,"@@LOGO_MODE@@",escape(ENVIRON["LOGO_MODE"]))
   line=replace(line,"@@APP_THEME@@",escape(ENVIRON["APP_THEME"]))
