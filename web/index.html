@@ -45,10 +45,10 @@
   <style>
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; }
-    :root { color-scheme: light; --color-light: #fff; --color-dark: #000; --bg: var(--color-light); --fg: var(--color-dark); }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: var(--color-dark); --fg: var(--color-light); } }
-    :root[data-theme="dark"] { color-scheme: dark; --bg: var(--color-dark); --fg: var(--color-light); }
-    :root[data-theme="light"] { color-scheme: light; --bg: var(--color-light); --fg: var(--color-dark); }
+    :root { color-scheme: light; --color-light: #fff; --color-dark: #000; --bg: var(--color-light); --fg: #000; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: var(--color-dark); --fg: #fff; } }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: var(--color-dark); --fg: #fff; }
+    :root[data-theme="light"] { color-scheme: light; --bg: var(--color-light); --fg: #000; }
     body { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--fg); font: 500 20px Figtree, sans-serif; }
     main { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 30px; text-align: center; }
     #logo { display: block; width: clamp(100px, 18vw, 150px); height: auto; margin-bottom: 30px; }

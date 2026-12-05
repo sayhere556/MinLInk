@@ -157,9 +157,9 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | --- | --- | --- |
 | `LOGO_MODE` | `reactive` turns a white transparent logo black in light mode; `color` leaves it unchanged | `reactive` |
 | `APP_THEME` | `browser` follows system preference; `light` or `dark` fixes the theme; `random` selects standard light, standard dark, custom-color light, or custom-color dark on the server at random intervals of 30–90 seconds | `browser` |
-| `COLOR_LIGHT` | Light palette color | `#ffffff` |
-| `COLOR_DARK` | Dark palette color | `#000000` |
+| `COLOR_LIGHT` | Light-mode background color | `#ffffff` |
+| `COLOR_DARK` | Dark-mode background color | `#000000` |
 
-Light mode uses the light color for the background and the dark color for text; dark mode reverses them. In random mode, everyone loading the page receives the server's current selection; an already-open page keeps its theme until reloaded. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Social metadata always points to `SITE_URL` + `/logo.jpg`. Dark mode uses `COLOR_DARK`; light, browser, and random modes use `COLOR_LIGHT` for the static preview (it cannot follow each viewer's browser preference or random choice). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
+Custom colors affect the background only. Text, links, and icons stay black in light mode and white in dark mode. In random mode, everyone loading the page receives the server's current selection; an already-open page keeps its theme until reloaded. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Social metadata always points to `SITE_URL` + `/logo.jpg`. Dark mode uses `COLOR_DARK`; light, browser, and random modes use `COLOR_LIGHT` for the static preview (it cannot follow each viewer's browser preference or random choice). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
 
 The page template is [`web/index.html`](./web/index.html). Opening it directly does not interpolate environment variables; run the container to see the rendered page.
