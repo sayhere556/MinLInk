@@ -48,6 +48,46 @@ docker run -d --name minlink --restart unless-stopped \
 
 ## 🔧 Configuration
 
+Every supported option is shown below. The examples are placeholders; replace them with your own values. The tables later in this section describe application defaults, which can differ from the explicit values in the supplied file.
+
+```dotenv
+# Site metadata
+SITE_NAME=MinLink
+SITE_URL=https://example.com/
+SITE_DESCRIPTION=MinLink
+SITE_AUTHOR=MinLink
+ROBOTS=index,follow
+THEME_COLOR='#000000'
+IMAGE_URL=https://example.com/logo.png
+IMAGE_ALT=MinLink logo
+IMAGE_SECURE_URL=https://example.com/logo.png
+IMAGE_WIDTH=
+IMAGE_HEIGHT=
+OG_TYPE=website
+TWITTER_CARD=summary
+TWITTER_SITE=
+TWITTER_CREATOR=
+
+# Footer: socials or copyright
+FOOTER_MODE=copyright
+FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon":"instagram"},{"text":"Email","href":"mailto:hello@example.com","icon":"email"},{"text":"SoundCloud","href":"https://soundcloud.com/example","icon":"soundcloud"}]'
+COPYRIGHT=© MinLink
+COPYRIGHT_URL=
+
+# Page links
+CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Contact","href":"https://example.com/contact"}]'
+
+# Appearance
+LOGO_MODE=reactive
+APP_THEME=dark
+COLOR_LIGHT='#ffffff'
+COLOR_DARK='#000000'
+
+# Cloudflare named tunnel
+CLOUDFLARE_TUNNEL_ENABLED=false
+TUNNEL_TOKEN=
+```
+
 ### Cloudflare Tunnel
 
 To expose MinLink through a named Cloudflare Tunnel, create a remotely managed tunnel in Cloudflare Zero Trust and configure its public hostname to route to `http://localhost:8080`. Set the toggle and tunnel token (not an API key) in `.env`:
