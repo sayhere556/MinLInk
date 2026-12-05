@@ -3,10 +3,18 @@ set -eu
 : "${SITE_NAME:=MinLink}"
 : "${SITE_URL:=https://example.com/}"
 : "${SITE_DESCRIPTION:=$SITE_NAME}"
+: "${SITE_AUTHOR:=}"
 : "${ROBOTS:=index,follow}"
 : "${THEME_COLOR:=#000000}"
 : "${IMAGE_URL:=${SITE_URL%/}/logo.png}"
 : "${IMAGE_ALT:=$SITE_NAME logo}"
+: "${IMAGE_SECURE_URL:=}"
+: "${IMAGE_WIDTH:=}"
+: "${IMAGE_HEIGHT:=}"
+: "${OG_TYPE:=website}"
+: "${TWITTER_CARD:=summary}"
+: "${TWITTER_SITE:=}"
+: "${TWITTER_CREATOR:=}"
 : "${FOOTER_MODE:=socials}"
 : "${FOOTER_LINKS:=[]}"
 : "${COPYRIGHT:=© $SITE_NAME}"
@@ -18,6 +26,7 @@ if [ -z "${CONTENT:-}" ]; then
   CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Projects","href":"https://example.com/projects"},{"text":"Updates","href":"https://example.com/updates"},{"text":"Gallery","href":"https://example.com/gallery"},{"text":"Resources","href":"https://example.com/resources"},{"text":"Contact","href":"https://example.com/contact"}]'
 fi
 export SITE_NAME SITE_URL SITE_DESCRIPTION ROBOTS THEME_COLOR IMAGE_URL IMAGE_ALT FOOTER_MODE FOOTER_LINKS COPYRIGHT CONTENT LOGO_MODE APP_THEME COLOR_LIGHT COLOR_DARK
+export SITE_AUTHOR IMAGE_SECURE_URL IMAGE_WIDTH IMAGE_HEIGHT OG_TYPE TWITTER_CARD TWITTER_SITE TWITTER_CREATOR
 mkdir -p /tmp/www
 cp /app/logo.png /tmp/www/logo.png
 awk '
@@ -46,8 +55,22 @@ function replace(s, token, value, p, result) {
 }
 {
   line=$0
+  if (line ~ /@@SITE_AUTHOR@@/ && ENVIRON["SITE_AUTHOR"] == "") next
+  if (line ~ /@@IMAGE_SECURE_URL@@/ && ENVIRON["IMAGE_SECURE_URL"] == "") next
+  if (line ~ /@@IMAGE_WIDTH@@/ && ENVIRON["IMAGE_WIDTH"] == "") next
+  if (line ~ /@@IMAGE_HEIGHT@@/ && ENVIRON["IMAGE_HEIGHT"] == "") next
+  if (line ~ /@@TWITTER_SITE@@/ && ENVIRON["TWITTER_SITE"] == "") next
+  if (line ~ /@@TWITTER_CREATOR@@/ && ENVIRON["TWITTER_CREATOR"] == "") next
   line=replace(line,"@@NAME@@",escape(ENVIRON["SITE_NAME"]))
   line=replace(line,"@@DESCRIPTION@@",escape(ENVIRON["SITE_DESCRIPTION"]))
+  line=replace(line,"@@SITE_AUTHOR@@",escape(ENVIRON["SITE_AUTHOR"]))
+  line=replace(line,"@@OG_TYPE@@",escape(ENVIRON["OG_TYPE"]))
+  line=replace(line,"@@IMAGE_SECURE_URL@@",escape(ENVIRON["IMAGE_SECURE_URL"]))
+  line=replace(line,"@@IMAGE_WIDTH@@",escape(ENVIRON["IMAGE_WIDTH"]))
+  line=replace(line,"@@IMAGE_HEIGHT@@",escape(ENVIRON["IMAGE_HEIGHT"]))
+  line=replace(line,"@@TWITTER_CARD@@",escape(ENVIRON["TWITTER_CARD"]))
+  line=replace(line,"@@TWITTER_SITE@@",escape(ENVIRON["TWITTER_SITE"]))
+  line=replace(line,"@@TWITTER_CREATOR@@",escape(ENVIRON["TWITTER_CREATOR"]))
   line=replace(line,"@@SITE_URL@@",escape(ENVIRON["SITE_URL"]))
   line=replace(line,"@@ROBOTS@@",escape(ENVIRON["ROBOTS"]))
   line=replace(line,"@@THEME_COLOR@@",escape(ENVIRON["THEME_COLOR"]))

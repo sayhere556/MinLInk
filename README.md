@@ -7,10 +7,16 @@ Edit the supplied `.env` file next to `docker-compose.yml`, then recreate the co
 - `SITE_NAME`: site name and page title.
 - `SITE_URL`: public absolute URL, including `https://`.
 - `SITE_DESCRIPTION`: description (defaults to the site name).
+- `SITE_AUTHOR`: optional author name.
 - `ROBOTS`: robots directive (default `index,follow`).
 - `THEME_COLOR`: browser theme color (default `#000000`).
 - `IMAGE_URL`: absolute social-preview image URL (defaults to `SITE_URL` + `/logo.png`).
 - `IMAGE_ALT`: social-preview image description (defaults to the site name plus `logo`).
+- `IMAGE_SECURE_URL`: optional HTTPS URL for the social-preview image.
+- `IMAGE_WIDTH` and `IMAGE_HEIGHT`: optional social-preview image dimensions in pixels.
+- `OG_TYPE`: Open Graph type (default `website`).
+- `TWITTER_CARD`: Twitter card type (default `summary`; use `summary_large_image` for a large image).
+- `TWITTER_SITE` and `TWITTER_CREATOR`: optional account handles, including `@`.
 - `FOOTER_MODE`: `socials` (default) or `copyright`.
 - `COPYRIGHT`: footer text in copyright mode (defaults to © and the site name).
 - `FOOTER_LINKS`: JSON array in socials mode. Each item has `text` and `href`; optional `label` and `icon`. Built-in icons are `instagram`, `email`, and `soundcloud`; other services display their text, so any social platform can be linked.
