@@ -135,7 +135,7 @@ Set `FOOTER_MODE` to `socials` (default) or `copyright`. In socials mode, `FOOTE
 
 ```dotenv
 FOOTER_MODE=socials
-FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon":"instagram"},{"text":"Email","href":"mailto:hello@example.com","icon":"email"},{"text":"YouTube","href":"https://youtube.com/@example"}]'
+FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon":"instagram"},{"text":"Email","href":"mailto:hello@example.com","icon":"email"}]'
 ```
 
 For a copyright footer:
