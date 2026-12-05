@@ -85,7 +85,7 @@ CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Contact",
 # Appearance
 LOGO_MODE=reactive
 APP_THEME=dark
-# Background colors for light and dark modes
+# Background colors for custom-light and custom-dark
 COLOR_LIGHT='#ffffff'
 COLOR_DARK='#000000'
 
@@ -157,10 +157,10 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | Variable | Description | Default |
 | --- | --- | --- |
 | `LOGO_MODE` | `reactive` turns a white transparent logo black in light mode; `color` leaves it unchanged | `reactive` |
-| `APP_THEME` | `browser` follows system preference; `inverse-browser` uses the opposite preference; `light` or `dark` fixes the theme; `random` selects standard light, standard dark, custom-color light, or custom-color dark on the server at random intervals of 30–90 seconds | `browser` |
-| `COLOR_LIGHT` | Light-mode background color | `#ffffff` |
-| `COLOR_DARK` | Dark-mode background color | `#000000` |
+| `APP_THEME` | `browser`, `inverse-browser`, `light`, `dark`, **`custom-light`**, **`custom-dark`**, or `random`. Browser modes follow or invert system preference; random rotates the four fixed themes on the server every 30–90 seconds. | `browser` |
+| `COLOR_LIGHT` | Background for the `custom-light` theme | `#ffffff` |
+| `COLOR_DARK` | Background for the `custom-dark` theme | `#000000` |
 
-**`COLOR_LIGHT` and `COLOR_DARK` control the background only.** Text, links, and icons stay black in light mode and white in dark mode. In random mode, everyone loading the page receives the server's current selection; an already-open page keeps its theme until reloaded. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Social metadata always points to `SITE_URL` + `/logo.jpg`. Dark mode uses `COLOR_DARK`; light, browser, inverse-browser, and random modes use `COLOR_LIGHT` for the static preview (it cannot follow each viewer's browser preference or random choice). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
+**`COLOR_LIGHT` and `COLOR_DARK` are the backgrounds for the independently selectable `custom-light` and `custom-dark` themes.** Standard `light` and `dark` use white and black; browser modes follow or invert the system preference using those standard colors. Custom colors affect the background only: text, links, and icons stay black in light themes and white in dark themes. In random mode, everyone loading the page receives the server's current selection; an already-open page keeps its theme until reloaded. At startup, MinLink generates an opaque `/logo.jpg` for social previews and the Apple touch icon. The preview uses the selected fixed theme; browser, inverse-browser, and random modes use standard light because a static image cannot follow the visitor or a rotating selection. Recreate the container after changing the logo or colors.
 
 The page template is [`web/index.html`](./web/index.html). Opening it directly does not interpolate environment variables; run the container to see the rendered page.

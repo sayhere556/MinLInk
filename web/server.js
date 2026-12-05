@@ -57,10 +57,9 @@ if (process.env.APP_THEME === 'random') {
   function rotateTheme() {
     const next = Math.floor(Math.random() * (choice < 0 ? 4 : 3));
     choice = choice < 0 || next < choice ? next : next + 1;
-    const theme = ['light', 'dark', 'light', 'dark'][choice];
+    const theme = ['light', 'dark', 'custom-light', 'custom-dark'][choice];
     currentIndex = index.replace(/<meta name="app-theme"[^>]*>/, tag => {
       tag = tag.replace('content="random"', `content="${theme}"`);
-      if (choice < 2) tag = tag.replace(/data-light="[^"]*"/, 'data-light="#ffffff"').replace(/data-dark="[^"]*"/, 'data-dark="#000000"');
       return tag;
     });
     setTimeout(rotateTheme, 30000 + Math.random() * 60000);

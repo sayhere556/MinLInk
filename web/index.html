@@ -13,7 +13,9 @@
   <script>
     const themeSettings = document.querySelector('meta[name="app-theme"]');
     const theme = themeSettings.content;
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    if (['light', 'dark', 'custom-light', 'custom-dark'].includes(theme)) {
+      document.documentElement.dataset.theme = theme.endsWith('dark') ? 'dark' : 'light';
+    }
     if (theme === 'inverse-browser') {
       const preference = window.matchMedia('(prefers-color-scheme: dark)');
       const applyInverse = () => { document.documentElement.dataset.theme = preference.matches ? 'light' : 'dark'; };
@@ -21,7 +23,7 @@
       preference.addEventListener('change', applyInverse);
     }
     for (const name of ['light', 'dark']) {
-      const color = themeSettings.dataset[name];
+      const color = theme.startsWith('custom-') ? themeSettings.dataset[name] : (name === 'light' ? '#ffffff' : '#000000');
       if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
     }
   </script>
