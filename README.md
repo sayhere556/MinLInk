@@ -48,6 +48,16 @@ docker run -d --name minlink --restart unless-stopped \
 
 ## 🔧 Configuration
 
+### Cloudflare Tunnel
+
+To expose MinLink through a named Cloudflare Tunnel, create a remotely managed tunnel in Cloudflare Zero Trust and configure its public hostname to route to `http://localhost:8080`. Set `CLOUDFLARE_TUNNEL_ENABLED=true` in `.env`, then create an **untracked** `.env.local` next to it containing the tunnel token (not an API key):
+
+```dotenv
+TUNNEL_TOKEN=your-cloudflare-tunnel-token
+```
+
+Keep this token private. Compose loads `.env.local` when present; the `required: false` setting needs Docker Compose 2.24.0 or newer. Recreate the container to connect. Set `SITE_URL` and the image URLs to your public hostname separately; the tunnel does not change site metadata. Disabling the toggle leaves the normal local server available. For `docker run`, pass both `--env-file .env` and `--env-file .env.local`.
+
 Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are explicit: update the description, image URL, image alt text, and copyright alongside your site name or URL. Recreate the container to apply changes.
 
 ### Site and metadata

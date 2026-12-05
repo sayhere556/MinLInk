@@ -5,7 +5,9 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     env_file:
-      - .env
+      - path: .env
+      - path: .env.local
+        required: false
     volumes:
       - ./web/logo.png:/app/logo.png:ro
     read_only: true

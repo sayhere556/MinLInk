@@ -1,6 +1,30 @@
 'use strict';
 const http = require('http');
 const fs = require('fs');
+const { spawn } = require('child_process');
+
+if (process.env.CLOUDFLARE_TUNNEL_ENABLED === 'true') {
+  if (!process.env.TUNNEL_TOKEN) {
+    console.error('Cloudflare tunnel is enabled but TUNNEL_TOKEN is missing');
+    process.exit(1);
+  }
+  const { bin } = require('cloudflared');
+  const tunnel = spawn(bin, ['tunnel', '--no-autoupdate', 'run'], { stdio: 'inherit' });
+  tunnel.on('error', error => {
+    console.error('Cloudflare tunnel failed to start:', error.message);
+    process.exit(1);
+  });
+  tunnel.on('exit', (code, signal) => {
+    console.error('Cloudflare tunnel stopped:', signal || code);
+    process.exit(1);
+  });
+  for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.on(signal, () => {
+      tunnel.kill(signal);
+      process.exit(0);
+    });
+  }
+}
 
 let content;
 try {

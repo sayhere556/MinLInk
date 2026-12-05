@@ -1,0 +1,8 @@
+{
+  "name": "minlink",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "cloudflared": "0.9.0"
+  }
+}
