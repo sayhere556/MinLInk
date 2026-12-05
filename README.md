@@ -156,7 +156,7 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | Variable | Description | Default |
 | --- | --- | --- |
 | `LOGO_MODE` | `reactive` turns a white transparent logo black in light mode; `color` leaves it unchanged | `reactive` |
-| `APP_THEME` | `browser` follows system preference; `light` or `dark` fixes the theme; `random` picks standard black-and-white light, standard dark, custom-color light, or custom-color dark on each page load | `browser` |
+| `APP_THEME` | `browser` follows system preference; `light` or `dark` fixes the theme; `random` picks standard light, standard dark, custom-color light, or custom-color dark on page load and changes again at random intervals of 30–90 seconds | `browser` |
 | `COLOR_LIGHT` | Light palette color | `#ffffff` |
 | `COLOR_DARK` | Dark palette color | `#000000` |
 

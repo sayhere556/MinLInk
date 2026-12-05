@@ -12,15 +12,26 @@
   <meta name="app-theme" content="@@APP_THEME@@" data-light="@@COLOR_LIGHT@@" data-dark="@@COLOR_DARK@@">
   <script>
     const themeSettings = document.querySelector('meta[name="app-theme"]');
-    const randomChoice = themeSettings.content === 'random' ? Math.floor(Math.random() * 4) : -1;
-    const theme = randomChoice < 0 ? themeSettings.content : ['light', 'dark', 'light', 'dark'][randomChoice];
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    for (const name of ['light', 'dark']) {
-      const color = randomChoice >= 0 && randomChoice < 2
-        ? (name === 'light' ? '#ffffff' : '#000000')
-        : themeSettings.dataset[name];
-      if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
+    let randomChoice = -1;
+    function applyTheme() {
+      if (themeSettings.content === 'random') {
+        const next = Math.floor(Math.random() * (randomChoice < 0 ? 4 : 3));
+        randomChoice = randomChoice < 0 || next < randomChoice ? next : next + 1;
+      }
+      const theme = randomChoice < 0 ? themeSettings.content : ['light', 'dark', 'light', 'dark'][randomChoice];
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      for (const name of ['light', 'dark']) {
+        const color = randomChoice >= 0 && randomChoice < 2
+          ? (name === 'light' ? '#ffffff' : '#000000')
+          : themeSettings.dataset[name];
+        if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
+      }
     }
+    function scheduleRandomTheme() {
+      setTimeout(() => { applyTheme(); scheduleRandomTheme(); }, 30000 + Math.random() * 60000);
+    }
+    applyTheme();
+    if (themeSettings.content === 'random') scheduleRandomTheme();
   </script>
   <link rel="canonical" href="@@SITE_URL@@">
   <link rel="icon" type="image/png" href="/logo.png">
