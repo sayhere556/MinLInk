@@ -6,9 +6,10 @@ set -eu
 : "${SITE_AUTHOR:=}"
 : "${ROBOTS:=index,follow}"
 : "${THEME_COLOR:=#000000}"
-: "${IMAGE_URL:=${SITE_URL%/}/logo.jpg}"
+IMAGE_URL="${SITE_URL%/}/logo.jpg"
 : "${IMAGE_ALT:=$SITE_NAME logo}"
-: "${IMAGE_SECURE_URL:=}"
+IMAGE_SECURE_URL=
+case "$IMAGE_URL" in https://*) IMAGE_SECURE_URL="$IMAGE_URL" ;; esac
 : "${IMAGE_WIDTH:=}"
 : "${IMAGE_HEIGHT:=}"
 : "${OG_TYPE:=website}"

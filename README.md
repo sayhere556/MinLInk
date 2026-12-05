@@ -58,9 +58,7 @@ SITE_DESCRIPTION=MinLink
 SITE_AUTHOR=MinLink
 ROBOTS=index,follow
 THEME_COLOR='#000000'
-IMAGE_URL=https://example.com/logo.jpg
 IMAGE_ALT=MinLink logo
-IMAGE_SECURE_URL=https://example.com/logo.jpg
 IMAGE_WIDTH=
 IMAGE_HEIGHT=
 OG_TYPE=website
@@ -97,9 +95,9 @@ CLOUDFLARE_TUNNEL_ENABLED=true
 TUNNEL_TOKEN=your-cloudflare-tunnel-token
 ```
 
-Keep this token private: `.env` is tracked in this repository, so do not commit or push it with a real token. Recreate the container to connect. Set `SITE_URL` and the image URLs to your public hostname separately; the tunnel does not change site metadata. Disabling the toggle leaves the normal local server available.
+Keep this token private: `.env` is tracked in this repository, so do not commit or push it with a real token. Recreate the container to connect. Set `SITE_URL` to your public hostname separately; the tunnel does not change site metadata. Disabling the toggle leaves the normal local server available.
 
-Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are explicit: update the description, image URL, image alt text, and copyright alongside your site name or URL. Recreate the container to apply changes.
+Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are explicit: update the description, image alt text, and copyright alongside your site name or URL. Recreate the container to apply changes.
 
 ### Site and metadata
 
@@ -111,9 +109,7 @@ Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are 
 | `SITE_AUTHOR` | Optional author name | Empty |
 | `ROBOTS` | Robots directive | `index,follow` |
 | `THEME_COLOR` | Browser theme color | `#000000` |
-| `IMAGE_URL` | Absolute social-preview image URL | Site URL + `/logo.jpg` |
 | `IMAGE_ALT` | Social-preview image description | Site name + ` logo` |
-| `IMAGE_SECURE_URL` | Optional HTTPS social-preview image URL | Empty |
 | `IMAGE_WIDTH`, `IMAGE_HEIGHT` | Optional image dimensions in pixels | Empty |
 | `OG_TYPE` | Open Graph type | `website` |
 | `TWITTER_CARD` | Twitter card type; use `summary_large_image` for a large image | `summary` |
@@ -157,6 +153,6 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | `COLOR_LIGHT` | Light palette color | `#ffffff` |
 | `COLOR_DARK` | Dark palette color | `#000000` |
 
-Light mode uses the light color for the background and the dark color for text; dark mode reverses them. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Dark mode uses `COLOR_DARK`; light and browser modes use `COLOR_LIGHT` (a static image cannot follow each viewer's browser preference). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
+Light mode uses the light color for the background and the dark color for text; dark mode reverses them. At startup, MinLink generates an opaque `/logo.jpg` from your logo and configured background for social previews and the Apple touch icon. Social metadata always points to `SITE_URL` + `/logo.jpg`. Dark mode uses `COLOR_DARK`; light and browser modes use `COLOR_LIGHT` (a static image cannot follow each viewer's browser preference). Reactive logos are black in the light preview. Recreate the container after changing the logo or colors.
 
 The page template is [`web/index.html`](./web/index.html). Opening it directly does not interpolate environment variables; run the container to see the rendered page.
