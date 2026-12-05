@@ -41,7 +41,7 @@ for (const item of content) {
   if (!slug) continue;
   try {
     const url = new URL(item.href);
-    if (!['http:', 'https:'].includes(url.protocol)) continue;
+    if (!['http:', 'https:', 'mailto:'].includes(url.protocol) || (url.protocol === 'mailto:' && !url.pathname)) continue;
     const path = '/' + slug;
     if (routes.has(path)) throw new Error('Duplicate content path: ' + path);
     routes.set(path, url.href);

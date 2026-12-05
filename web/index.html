@@ -105,7 +105,7 @@
         const slug = item.text.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         try {
           const url = new URL(item.href);
-          if (!slug || !['http:', 'https:'].includes(url.protocol)) return [];
+          if (!slug || !['http:', 'https:', 'mailto:'].includes(url.protocol) || (url.protocol === 'mailto:' && !url.pathname)) return [];
           return [{ ...item, href: '/' + slug }];
         } catch (_) { return []; }
       });

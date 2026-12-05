@@ -124,10 +124,10 @@ Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are 
 
 ### Links
 
-Set `CONTENT` to a JSON array of links. Each entry needs `text` and an absolute HTTP(S) `href`; an optional `label` provides an accessible name. Titles must produce unique, non-empty paths. Non-alphanumeric runs become hyphens, so `About Us` maps `/about-us` to its destination. Unknown paths serve the index page.
+Set `CONTENT` to a JSON array of links. Each entry needs `text` and an absolute HTTP(S) or `mailto:` `href`; an optional `label` provides an accessible name. Titles must produce unique, non-empty paths. Non-alphanumeric runs become hyphens, so `About Us` maps `/about-us` to its destination. Unknown paths serve the index page.
 
 ```dotenv
-CONTENT='[{"text":"About Us","href":"https://example.com/about"},{"text":"Contact","href":"https://example.com/contact","label":"Contact us"}]'
+CONTENT='[{"text":"About Us","href":"https://example.com/about"},{"text":"Contact","href":"mailto:hello@example.com","label":"Contact us"}]'
 ```
 
 The application defaults to six example links when `CONTENT` is unset or empty. Use `CONTENT='[]'` for no links.
