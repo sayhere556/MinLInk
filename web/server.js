@@ -65,7 +65,7 @@ if (['random', 'fully-random'].includes(process.env.APP_THEME)) {
       tag = tag.replace(/content="(?:fully-)?random"/, `content="${theme}"`);
       return tag;
     });
-    setTimeout(rotateTheme, 30000 + Math.random() * 60000);
+    setTimeout(rotateTheme, (30 + Math.random() * 60) * 60000);
   }
   rotateTheme();
 }

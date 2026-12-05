@@ -155,7 +155,7 @@ When unset, `COPYRIGHT` defaults to © followed by the site name. `COPYRIGHT_URL
 | Variable | Description | Default |
 | --- | --- | --- |
 | `LOGO_MODE` | `reactive` turns a white transparent logo black in light mode; `color` leaves it unchanged | `reactive` |
-| `APP_THEME` | `browser`, `inverse-browser`, `light`, `dark`, **`custom-light`**, **`custom-dark`**, `random`, or `fully-random`. Browser modes follow or invert system preference; `random` rotates the four fixed themes on the server every 30–90 seconds; `fully-random` also includes both browser modes. | `browser` |
+| `APP_THEME` | `browser`, `inverse-browser`, `light`, `dark`, **`custom-light`**, **`custom-dark`**, `random`, or `fully-random`. Browser modes follow or invert system preference; `random` rotates the four fixed themes on the server every 30–90 minutes; `fully-random` also includes both browser modes. | `browser` |
 | `COLOR_LIGHT` | Background for the `custom-light` theme | `#ffffff` |
 | `COLOR_DARK` | Background for the `custom-dark` theme | `#000000` |
 
