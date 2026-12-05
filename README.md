@@ -2,7 +2,7 @@
 
 ## Configuration
 
-Edit the supplied `.env` file next to `docker-compose.yml`, then recreate the container to apply changes. The values are explicit: update the description, image URL, image alt text, and copyright alongside the site name or URL when appropriate. The page template remains `links/index.html`; startup renders its metadata into HTML so social crawlers can read it.
+Edit the supplied `.env` file next to `docker-compose.yml`, then recreate the container to apply changes. The values are explicit: update the description, image URL, image alt text, and copyright alongside the site name or URL when appropriate. The page template remains `web/index.html`; startup renders its metadata into HTML so social crawlers can read it.
 
 - `SITE_NAME`: site name and page title.
 - `SITE_URL`: public absolute URL, including `https://`.
@@ -31,4 +31,4 @@ FOOTER_LINKS='[{"text":"Instagram","href":"https://instagram.com/example/","icon
 CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Contact","href":"https://example.com/contact"}]'
 ```
 
-For a copyright footer, set `FOOTER_MODE=copyright` and `COPYRIGHT=© 2026 Example`. The only bind mount is the read-only logo: replace `links/logo.png` with a transparent PNG, or change the source path in Compose. Recreate the container after changing the logo. The page generates an opaque Apple touch icon in the browser. Directly opening the HTML template does not interpolate environment variables; run the container to see the rendered page.
+For a copyright footer, set `FOOTER_MODE=copyright` and `COPYRIGHT=© 2026 Example`. The only bind mount is the read-only logo: replace `web/logo.png` with a transparent PNG, or change the source path in Compose. Recreate the container after changing the logo. The page generates an opaque Apple touch icon in the browser. Directly opening the HTML template does not interpolate environment variables; run the container to see the rendered page.

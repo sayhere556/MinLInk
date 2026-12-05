@@ -1,13 +1,13 @@
 services:
   links:
     build:
-      context: ./links
+      context: .
       dockerfile: Dockerfile
     restart: unless-stopped
     env_file:
       - .env
     volumes:
-      - ./links/logo.png:/app/logo.png:ro
+      - ./web/logo.png:/app/logo.png:ro
     read_only: true
     tmpfs:
       - /tmp
