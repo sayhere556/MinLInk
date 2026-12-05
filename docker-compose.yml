@@ -1,8 +1,6 @@
 services:
   links:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/sayhere556/minlink:latest
     restart: unless-stopped
     env_file:
       - .env

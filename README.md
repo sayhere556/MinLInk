@@ -22,10 +22,11 @@ MinLink serves a simple page of links and optional social icons or copyright tex
 1. Clone this repository and enter its directory.
 2. Edit [`.env`](./.env) to set your site details and links.
 3. Replace [`web/logo.png`](./web/logo.png) with your own transparent PNG, or change the logo mount in [`docker-compose.yml`](./docker-compose.yml).
-4. Build and start the container:
+4. Pull the published image and start the container:
 
    ```bash
-   docker compose up -d --build
+   docker compose pull
+   docker compose up -d
    ```
 
 Visit <http://localhost:8080>. Recreate the container after changing the environment file or logo:
@@ -33,6 +34,8 @@ Visit <http://localhost:8080>. Recreate the container after changing the environ
 ```bash
 docker compose up -d --force-recreate
 ```
+
+To update to the latest published image, run `docker compose pull` followed by `docker compose up -d`.
 
 ### Using Docker
 
