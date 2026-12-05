@@ -5,7 +5,6 @@ set -eu
 : "${SITE_DESCRIPTION:=$SITE_NAME}"
 : "${SITE_AUTHOR:=}"
 : "${ROBOTS:=index,follow}"
-: "${THEME_COLOR:=#000000}"
 IMAGE_URL="${SITE_URL%/}/logo.jpg"
 : "${IMAGE_ALT:=$SITE_NAME logo}"
 IMAGE_SECURE_URL=
@@ -27,7 +26,7 @@ case "$IMAGE_URL" in https://*) IMAGE_SECURE_URL="$IMAGE_URL" ;; esac
 if [ -z "${CONTENT:-}" ]; then
   CONTENT='[{"text":"About","href":"https://example.com/about"},{"text":"Projects","href":"https://example.com/projects"},{"text":"Updates","href":"https://example.com/updates"},{"text":"Gallery","href":"https://example.com/gallery"},{"text":"Resources","href":"https://example.com/resources"},{"text":"Contact","href":"https://example.com/contact"}]'
 fi
-export SITE_NAME SITE_URL SITE_DESCRIPTION ROBOTS THEME_COLOR IMAGE_URL IMAGE_ALT FOOTER_MODE FOOTER_LINKS COPYRIGHT CONTENT LOGO_MODE APP_THEME COLOR_LIGHT COLOR_DARK
+export SITE_NAME SITE_URL SITE_DESCRIPTION ROBOTS IMAGE_URL IMAGE_ALT FOOTER_MODE FOOTER_LINKS COPYRIGHT CONTENT LOGO_MODE APP_THEME COLOR_LIGHT COLOR_DARK
 export SITE_AUTHOR IMAGE_SECURE_URL IMAGE_WIDTH IMAGE_HEIGHT OG_TYPE TWITTER_CARD TWITTER_SITE TWITTER_CREATOR
 export COPYRIGHT_URL
 mkdir -p /tmp/www
@@ -77,7 +76,6 @@ function replace(s, token, value, p, result) {
   line=replace(line,"@@TWITTER_CREATOR@@",escape(ENVIRON["TWITTER_CREATOR"]))
   line=replace(line,"@@SITE_URL@@",escape(ENVIRON["SITE_URL"]))
   line=replace(line,"@@ROBOTS@@",escape(ENVIRON["ROBOTS"]))
-  line=replace(line,"@@THEME_COLOR@@",escape(ENVIRON["THEME_COLOR"]))
   line=replace(line,"@@IMAGE_URL@@",escape(ENVIRON["IMAGE_URL"]))
   line=replace(line,"@@IMAGE_ALT@@",escape(ENVIRON["IMAGE_ALT"]))
   line=replace(line,"@@FOOTER_MODE@@",escape(ENVIRON["FOOTER_MODE"]))

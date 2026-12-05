@@ -7,7 +7,7 @@
   <meta name="description" content="@@DESCRIPTION@@">
   <meta name="author" content="@@SITE_AUTHOR@@">
   <meta name="robots" content="@@ROBOTS@@">
-  <meta name="theme-color" content="@@THEME_COLOR@@">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <meta name="app-theme" content="@@APP_THEME@@" data-light="@@COLOR_LIGHT@@" data-dark="@@COLOR_DARK@@">
   <script>
@@ -16,16 +16,20 @@
     if (['light', 'dark', 'custom-light', 'custom-dark'].includes(theme)) {
       document.documentElement.dataset.theme = theme.endsWith('dark') ? 'dark' : 'light';
     }
-    if (theme === 'inverse-browser') {
-      const preference = window.matchMedia('(prefers-color-scheme: dark)');
-      const applyInverse = () => { document.documentElement.dataset.theme = preference.matches ? 'light' : 'dark'; };
-      applyInverse();
-      preference.addEventListener('change', applyInverse);
-    }
     for (const name of ['light', 'dark']) {
       const color = theme.startsWith('custom-') ? themeSettings.dataset[name] : (name === 'light' ? '#ffffff' : '#000000');
       if (CSS.supports('color', color)) document.documentElement.style.setProperty('--color-' + name, color);
     }
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    function updateBrowserColor() {
+      if (theme === 'inverse-browser') document.documentElement.dataset.theme = preference.matches ? 'light' : 'dark';
+      const dark = document.documentElement.dataset.theme === 'dark' || (theme === 'browser' && preference.matches);
+      const fallback = dark ? '#000000' : '#ffffff';
+      const color = theme.startsWith('custom-') ? themeSettings.dataset[dark ? 'dark' : 'light'] : fallback;
+      document.querySelector('meta[name="theme-color"]').content = CSS.supports('color', color) ? color : fallback;
+    }
+    updateBrowserColor();
+    if (theme === 'browser' || theme === 'inverse-browser') preference.addEventListener('change', updateBrowserColor);
   </script>
   <link rel="canonical" href="@@SITE_URL@@">
   <link rel="icon" type="image/png" href="/logo.png">

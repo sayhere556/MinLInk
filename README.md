@@ -64,7 +64,6 @@ SITE_URL=https://example.com/
 SITE_DESCRIPTION=MinLink
 SITE_AUTHOR=MinLink
 ROBOTS=index,follow
-THEME_COLOR='#000000'
 IMAGE_ALT=MinLink logo
 IMAGE_WIDTH=
 IMAGE_HEIGHT=
@@ -116,7 +115,6 @@ Edit [`.env`](./.env) next to the Compose file. Values in the supplied file are 
 | `SITE_DESCRIPTION` | Page and social-preview description | Site name |
 | `SITE_AUTHOR` | Optional author name | Empty |
 | `ROBOTS` | Robots directive | `index,follow` |
-| `THEME_COLOR` | Browser theme color | `#000000` |
 | `IMAGE_ALT` | Social-preview image description | Site name + ` logo` |
 | `IMAGE_WIDTH`, `IMAGE_HEIGHT` | Optional image dimensions in pixels | Empty |
 | `OG_TYPE` | Open Graph type | `website` |
